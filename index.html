@@ -65,7 +65,7 @@ const groups=[
  {id:'missing_data',label:'Dati mancanti',color:'#b7791f',items:[
  ['missing_power','DATI MANCANTI (potenza)','Potenza','#b7791f','#fff4dc','power'],
  ['missing_consumption','DATI MANCANTI (consumi annui)','Consumi annui','#c26820','#fff0e5','chart'],
- ['missing_legal','DATI MANCANTI (dati legali)','Dati legali','#946323','#f8eedc','file'],
+ ['missing_legal','DATI MANCANTI (Dati sede legale / p.iva)','Dati sede legale / p.iva','#946323','#f8eedc','file'],
  ['mockup_no_bill','MOCKUP SENZA BOLLETTA','Mockup senza bolletta','#b7791f','#fff4dc','file'],
  ['missing_pod_pdr','DATI MANCANTI (POD/PDR)','POD/PDR','#b7791f','#fff4dc','file']]},
  {id:'identity',label:'Problema carta di identità',color:'#87602d',items:[
@@ -78,9 +78,7 @@ const groups=[
  ['street_fixed','Stradario (difficoltoso ma risolvibile)','Stradario difficoltoso','#237dba','#e9f5ff','check']]},
  {id:'agency_problems',label:'Problematiche agenzia',color:'#7054b2',items:[
  ['certificate','Certificato richiesto a cliente/consulente','Certificato cliente/cons.','#7054b2','#f1edfc','file'],
- ['agency_certificate','Agenzia: chiesto certificato','Certificato','#7054b2','#f1edfc','file'],
- ['agency_new_entry','Supporto agenzia nuovo inserimento','Nuovo inserimento','#7054b2','#f1edfc','headset'],
- ['agency_data_fix','Agenzia: correzione dati errati','Correzione dati','#7054b2','#f1edfc','edit']]},
+ ['agency_new_entry','Supporto agenzia nuovo inserimento','Nuovo inserimento','#7054b2','#f1edfc','headset']]},
  {id:'iban',label:'IBAN',color:'#326777',items:[
  ['iban_rejected','IBAN non accettato (prepagato/rifiuto A2A)','Non accettato','#326777','#e7f2f5','alert'],
  ['iban_not_holder','IBAN NON INTESTATO','Non intestato','#326777','#e7f2f5','user'],
@@ -96,14 +94,14 @@ const groups=[
 ];
 const icons={map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15m6-12v15"/>',power:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',chart:'<path d="M3 3v18h18M7 17v-5m5 5V7m5 10v-8"/>',pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',alert:'<path d="M12 3 2 21h20L12 3Z M12 9v5m0 3h.01"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',file:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6"/>',edit:'<path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/>',headset:'<path d="M4 13v-2a8 8 0 0 1 16 0v2M3 12h4v6H3zm14 0h4v6h-4zm3 6c0 3-2 3-6 3"/>',price:'<path d="M17 5a8 8 0 1 0 0 14M4 10h11M4 14h10"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h3m-9 4h3"/>',trash:'<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>'};
 const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
-const buttonLabels={address_fix:'Correzione frazione/comune',eni_number:'ENI: civico non censito + ticket',street_fixed:'Stradario (difficoltoso ma risolvibile)',not_holder:'KO intestazione',operation_ko:'KO operazione',certificate:'Certificato richiesto a cliente/consulente',manual:'Inserimento manuale',consultant_help:'Richiesta supporto consulente',missing_power:'Potenza',missing_consumption:'Consumi annui',missing_legal:'Dati legali',signature:'Problemi con firma',price:'Dubbi su offerta (prezzo)',activation:'Domande su attivazione (date)',agency_certificate:'Chiesto certificato',agency_new_entry:'Supporto nuovo inserimento',agency_data_fix:'Correzione dati errati',mockup_no_bill:'Mockup senza bolletta',iban_rejected:'IBAN non accettato (prepagato/rifiuto A2A)',iban_not_holder:'Non intestato',iban_missing:'Non fornito',credit_ko:'Creditizio',missing_pod_pdr:'POD/PDR',missing_id:'Assente',incomplete_id:'Incompleta',enel_id:'Non adatta ENEL'};
+const buttonLabels={address_fix:'Correzione frazione/comune',eni_number:'ENI: civico non censito + ticket',street_fixed:'Stradario (difficoltoso ma risolvibile)',not_holder:'KO intestazione',operation_ko:'KO operazione',certificate:'Certificato richiesto a cliente/consulente',manual:'Inserimento manuale',consultant_help:'Richiesta supporto consulente',missing_power:'Potenza',missing_consumption:'Consumi annui',missing_legal:'Dati sede legale / p.iva',signature:'Problemi con firma',price:'Dubbi su offerta (prezzo)',activation:'Domande su attivazione (date)',agency_new_entry:'Supporto nuovo inserimento',mockup_no_bill:'Mockup senza bolletta',iban_rejected:'IBAN non accettato (prepagato/rifiuto A2A)',iban_not_holder:'Non intestato',iban_missing:'Non fornito',credit_ko:'Creditizio',missing_pod_pdr:'POD/PDR',missing_id:'Assente',incomplete_id:'Incompleta',enel_id:'Non adatta ENEL'};
 const defs=groups.flatMap(g=>g.items.map(([id,label,short,color,tint,icon])=>({id,label,short,color,tint,icon,group:g.id,groupLabel:g.label})));
 const byId=Object.fromEntries(defs.map(d=>[d.id,d]));
 const KEY='operations-problem-tracker-v1',OLD_KEY='operations-activity-tracker-v1';
 const $=id=>document.getElementById(id), num=new Intl.NumberFormat('it-IT');
 const dayKey=value=>{const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const timeFmt=new Intl.DateTimeFormat('it-IT',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}), dateFmt=new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'}), longDateFmt=new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const retiredLabels={manual:'Inserimento manuale',consultant_help:'Consulente chiede supporto'};
+const retiredLabels={manual:'Inserimento manuale',consultant_help:'Consulente chiede supporto',agency_certificate:'Agenzia: chiesto certificato',agency_data_fix:'Agenzia: correzione dati errati'};
 let retired=[],logs=[],period='today',selectedDate=dayKey(Date.now()),lastDay=selectedDate,editId=null,toastTimer,legacy=[];
 const valid=e=>e&&typeof e.id==='string'&&Object.hasOwn(byId,e.action)&&typeof e.ts==='number'&&Number.isFinite(new Date(e.ts).getTime());
 function storageState(ok){$('storage-status').classList.toggle('error',!ok);$('storage-status').textContent=ok?'Salvataggio automatico su questo browser':'Salvataggio locale non disponibile. Esporta il CSV prima di chiudere.';}
@@ -133,7 +131,7 @@ function undoLast(){const e=visible().at(-1);if(!e)return;logs=logs.filter(item=
 $('undo').onclick=$('undo-log').onclick=undoLast;$('clear').onclick=()=>{const data=visible();if(data.length&&confirm(`Eliminare tutte le ${data.length} registrazioni del periodo selezionato?`)){const ids=new Set(data.map(e=>e.id));logs=logs.filter(e=>!ids.has(e.id));save();render();notify('Registrazioni eliminate')}};
 function csv(rows,name){const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('export').onclick=()=>csv([['Data','Orario','Problema','Categoria'],...visible().slice().sort((a,b)=>a.ts-b.ts).map(e=>[dateFmt.format(e.ts),timeFmt.format(e.ts),byId[e.action].label,byId[e.action].groupLabel])],`problem-tracker-${period==='all'?'storico':period==='today'?dayKey(Date.now()):selectedDate}.csv`);
-$('retired-export').onclick=()=>csv([['Data','Orario','Problema','Categoria precedente'],...retired.slice().sort((a,b)=>a.ts-b.ts).map(e=>[dateFmt.format(e.ts),timeFmt.format(e.ts),retiredLabels[e.action],'Gestione pratiche e supporto consulente'])],'problem-tracker-voci-archiviate.csv');
+$('retired-export').onclick=()=>csv([['Data','Orario','Problema','Categoria precedente'],...retired.slice().sort((a,b)=>a.ts-b.ts).map(e=>[dateFmt.format(e.ts),timeFmt.format(e.ts),retiredLabels[e.action],e.action.startsWith('agency_')?'Problematiche agenzia':'Gestione pratiche e supporto consulente'])],'problem-tracker-voci-archiviate.csv');
 const oldLabels={fast:'Inserimento veloce',slow:'Inserimento lento',insertion:'Inserimento',verification:'Verifica stato pratica',consultant:'Supporto Consulente',backoffice:'Supporto Back Office',tech:'Ops/Tech',agency:'Supporto Agenzie',customer:'Supporto Cliente',pause:'Pausa',__end:'Fine giornata'};
 $('legacy-export').onclick=()=>csv([['Data','Orario','Attività precedente'],...legacy.slice().sort((a,b)=>a.ts-b.ts).map(e=>[dateFmt.format(e.ts),timeFmt.format(e.ts),oldLabels[e.legacyAction||e.action]||e.action])],'activity-tracker-storico-precedente.csv');
 function tick(){const now=new Date();$('clock').textContent=timeFmt.format(now);$('clock-date').textContent=longDateFmt.format(now);const today=dayKey(now);if(today!==lastDay){lastDay=today;if(period==='today')setPeriod('today')}}
